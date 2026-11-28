@@ -1,37 +1,14 @@
-$(document).ready(function(){
-    $(window).scroll(function(){
-        if(this.scrollY > 20){
-            $('.navbar').addClass("sticky");
-        }else{
-            $('.navbar').removeClass("sticky");
-        }
-        if(this.scrollY > 500){
-            $('.scroll-up-btn').addClass("show");
-        }else{
-            $('.scroll-up-btn').removeClass("show");
-        }
-    });
-
-    $('.scroll-up-btn').click(function(){
-        $('html').animate({scrollTop: 0});
-        $('html').css("scrollBehavior", "auto");
-    });
-
-    $('.navbar .menu li a').click(function(){
-        $('html').css("scrollBehavior", "smooth");
-        $('.navbar .menu').removeClass("active");
-        $('.menu-btn i').removeClass("active");
-    });
-
-    $('.menu-btn').click(function(){
-        $('.navbar .menu').toggleClass("active");
-        $('.menu-btn i').toggleClass("active");
-    });
-
-    var typed = new Typed(".typing", {
-        strings: ["Backend Software Engineer", "Java and Spring Boot Developer", "ML Enthusiast"],
-        typeSpeed: 100,
-        backSpeed: 60,
-        loop: true
-    });
-});
+const menuButton = document.querySelector('.menu-btn');
+const menu = document.querySelector('#nav-menu');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+}
+menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+menu.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { setMenu(false); menuButton.focus(); } });
+const backToTop = document.querySelector('.scroll-up-btn');
+function updateScroll() { backToTop.classList.toggle('show', window.scrollY > 500); }
+window.addEventListener('scroll', updateScroll, {passive:true});
+updateScroll();
+document.querySelector('#year').textContent = new Date().getFullYear();
